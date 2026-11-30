@@ -3,11 +3,12 @@ import "./App.css";
 import FutsalShowcase from "./assets/component/FutsalShowcase";
 import HowToBook from "./assets/component/HowToBook";
 import Features from "./assets/component/features";
+import BookingForm from "./assets/component/BookingForm";
 
 const NAV_LINKS = [
   { href: "#courts", label: "Our courts" },
   { href: "#experience", label: "The experience" },
-  { href: "#booking", label: "How to book" },
+  { href: "#how-to-book", label: "How to book" },
 ];
 
 function App() {
@@ -89,7 +90,7 @@ function App() {
           </p>
 
           <div className="hero-buttons">
-            <a href="#experience" className="find-btn">
+            <a href="#booking" className="find-btn">
               Find your court <span>↗</span>
             </a>
 
@@ -126,13 +127,13 @@ function App() {
           </p>
 
         </div>
-
       </section>
-
+      
       <FutsalShowcase />
       <HowToBook />
       <Features />
-     
+      <BookingForm />
+      
 
       {/* FOOTER */}
       

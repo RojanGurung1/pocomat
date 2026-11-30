@@ -20,7 +20,7 @@ const steps = [
 
 function HowToBook() {
   return (
-    <section className="booking-process" id="booking">
+    <section className="booking-process" id="how-to-book">
       <div className="booking-card-line"></div>
       <div className="booking-top">
         <span>02 / HOW TO PLAY</span>

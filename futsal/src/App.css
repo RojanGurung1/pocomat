@@ -212,10 +212,10 @@ body {
 }
 
 .hero-content h2 {
-  font-size: clamp(44px, 5vw, 76px);
+  font-size: clamp(38px, 5vw, 64px);
   font-weight: 900;
   line-height: 1.02;
-  letter-spacing: -3px;
+  letter-spacing: -2px;
   margin-bottom: 25px;
 }
 

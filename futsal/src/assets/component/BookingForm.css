@@ -1,0 +1,571 @@
+/* =====================================
+   BOOKING SECTION - RITIK FUTSAL CLUB
+   ===================================== */
+
+.booking-section {
+  width: 100%;
+  background: #092c25;
+  color: #ffffff;
+  padding: 56px 7%;
+}
+
+.booking-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.booking-header {
+  margin-bottom: 26px;
+}
+
+.booking-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #d5ff60;
+  margin-bottom: 10px;
+}
+
+.booking-header h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.booking-header h2 span {
+  color: #d5ff60;
+}
+
+.booking-lead {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #c4d0c7;
+  margin: 0;
+}
+
+/* TWO MAIN COLUMNS */
+.booking-columns {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* LEFT SIDE: BOOKING FORM (#F5F5EE) */
+.booking-form-card {
+  background: #f5f5ee;
+  color: #0d3026;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.block-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #0d3026;
+  opacity: 0.8;
+}
+
+/* 1. GROUND CARD */
+.ground-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #ffffff;
+  border: 1.5px solid rgba(13, 48, 38, 0.12);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.ground-image-wrap {
+  width: 140px;
+  height: 105px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d3026;
+}
+
+.ground-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ground-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ground-badge {
+  align-self: flex-start;
+  background: #d5ff60;
+  color: #0d3026;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.ground-meta h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #0d3026;
+  margin: 2px 0 0;
+  line-height: 1.05;
+}
+
+.ground-meta p {
+  font-size: 13px;
+  color: #36574c;
+  margin: 0;
+}
+
+.ground-rate-tag {
+  font-weight: 800;
+  color: #0d3026;
+  margin-top: 2px;
+}
+
+/* 2. DATE SELECTION (7 DAYS) */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.date-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 6px;
+  background: #ffffff;
+  border: 1.5px solid rgba(13, 48, 38, 0.14);
+  border-radius: 12px;
+  color: #0d3026;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.date-btn:hover {
+  transform: translateY(-2px);
+  border-color: #0d3026;
+}
+
+.date-btn.active {
+  background: #d5ff60;
+  border-color: #0d3026;
+  box-shadow: 0 6px 14px rgba(13, 48, 38, 0.14);
+}
+
+.date-day {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.date-num {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.date-month {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* 3. TIME SELECTION GRID */
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.time-btn {
+  padding: 11px 6px;
+  background: #ffffff;
+  border: 1.5px solid rgba(13, 48, 38, 0.14);
+  border-radius: 10px;
+  color: #0d3026;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.time-btn:hover {
+  transform: translateY(-2px);
+  border-color: #0d3026;
+}
+
+.time-btn.active {
+  background: #0d3026;
+  color: #d5ff60;
+  border-color: #0d3026;
+}
+
+/* 4. DURATION STEPPER */
+.duration-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #ffffff;
+  border: 1.5px solid rgba(13, 48, 38, 0.14);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.stepper-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: #0d3026;
+  color: #d5ff60;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+}
+
+.stepper-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+  background: #17493a;
+}
+
+.stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.duration-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.duration-display strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #0d3026;
+  line-height: 1;
+}
+
+.duration-display span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #46665b;
+  margin-top: 4px;
+}
+
+.duration-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2f5548;
+  margin: 0;
+}
+
+/* 5. PLAYER DETAILS */
+.player-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-field label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0d3026;
+}
+
+.input-field input {
+  height: 46px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1.5px solid rgba(13, 48, 38, 0.18);
+  border-radius: 10px;
+  color: #0d3026;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-field input:focus {
+  border-color: #0d3026;
+}
+
+/* VALIDATION ERROR */
+.booking-error {
+  background: #fdecea;
+  color: #9e1c1c;
+  border-left: 4px solid #d93025;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* RIGHT SIDE: YOUR MATCH SUMMARY (#0D3026) */
+.match-summary-panel {
+  background: #0d3026;
+  color: #ffffff;
+  border: 1.5px solid rgba(213, 255, 96, 0.45);
+  border-radius: 14px;
+  padding: 24px 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  position: sticky;
+  top: 105px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.summary-eyebrow {
+  display: inline-block;
+  color: #d5ff60;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+.summary-top h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+  margin: 0;
+}
+
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 18px 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.summary-row span {
+  color: #b8c9c1;
+}
+
+.summary-row strong {
+  color: #ffffff;
+  text-align: right;
+}
+
+.summary-total-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary-total-box span {
+  color: #d5ff60;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.summary-total-box p {
+  font-size: 12px;
+  color: #c4d3cc;
+  margin: 4px 0 0;
+}
+
+.summary-total-amount {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: #d5ff60;
+  white-space: nowrap;
+}
+
+.confirm-booking-btn {
+  width: 100%;
+  padding: 17px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #d5ff60;
+  color: #0d3026;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.confirm-booking-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.confirm-booking-btn span {
+  margin-left: 10px;
+}
+
+.confirm-booking-btn.secondary {
+  background: #ffffff;
+  color: #0d3026;
+  margin-top: 12px;
+}
+
+.confirm-booking-btn.secondary:hover {
+  background: #d5ff60;
+}
+
+.summary-confirmed-box {
+  background: rgba(213, 255, 96, 0.12);
+  border: 1.5px solid #d5ff60;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.confirmed-pill {
+  display: inline-block;
+  background: #d5ff60;
+  color: #0d3026;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.summary-confirmed-box p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #eef5f1;
+  margin: 0;
+}
+
+.prototype-notice {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #b8c9c1;
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 3px solid #d5ff60;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0;
+}
+
+.prototype-notice strong {
+  color: #d5ff60;
+}
+
+/* TABLET RESPONSIVE */
+@media (max-width: 1024px) {
+  .booking-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .match-summary-panel {
+    position: static;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .booking-section {
+    padding: 60px 6%;
+  }
+
+  .booking-form-card,
+  .match-summary-panel {
+    padding: 24px 20px;
+  }
+
+  .date-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .ground-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ground-image-wrap {
+    width: 100%;
+    height: 160px;
+  }
+
+  .date-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-total-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

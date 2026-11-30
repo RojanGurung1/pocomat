@@ -24,7 +24,7 @@
 
 .showcase-heading h2 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(42px, 5vw, 68px);
+  font-size: clamp(38px, 5vw, 64px);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -1px;
