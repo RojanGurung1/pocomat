@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 
 /* GENERAL */
@@ -17,7 +17,8 @@ section[id] {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
   background: #f5f5f0;
   color: #101010;
 }
@@ -55,8 +56,10 @@ body {
 }
 
 .logo h1 {
-  font-size: 30px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
   font-weight: 900;
+  letter-spacing: -0.5px;
   color: #092e24;
 }
 
@@ -208,15 +211,17 @@ body {
   color: #c7fa59;
   font-size: 11px;
   font-weight: 800;
-  margin-bottom: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
 }
 
 .hero-content h2 {
-  font-size: clamp(38px, 5vw, 64px);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(56px, 7.5vw, 96px);
   font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -2px;
-  margin-bottom: 25px;
+  line-height: 0.92;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
 }
 
 .hero-content h2 span {
@@ -225,8 +230,8 @@ body {
 
 .description {
   color: #e3e9e5;
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.75;
   margin-bottom: 30px;
 }
 
@@ -507,8 +512,8 @@ body {
   }
 
   .hero-content h2 {
-    font-size: clamp(34px, 9.5vw, 42px);
-    letter-spacing: -1.5px;
+    font-size: clamp(44px, 12vw, 56px);
+    letter-spacing: -1px;
   }
 
   .description {

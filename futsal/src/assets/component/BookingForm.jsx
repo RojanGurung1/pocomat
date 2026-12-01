@@ -19,41 +19,45 @@ function formatHour(hour24) {
   return `${hour12}:00 ${period}`;
 }
 
-function getNextSevenDays() {
-  const days = [];
-  const today = new Date();
+function toDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + i);
+function formatDateLabel(dateKey) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const d = new Date(year, month - 1, day);
+  return d.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
 
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, "0");
-    const dayNum = String(d.getDate()).padStart(2, "0");
+function getCalendarDays(year, month) {
+  const firstDayOfWeek = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells = [];
 
-    days.push({
-      id: `${year}-${month}-${dayNum}`,
-      dayShort:
-        i === 0
-          ? "Today"
-          : i === 1
-            ? "Tomorrow"
-            : d.toLocaleDateString("en-US", { weekday: "short" }),
-      dateNum: d.getDate(),
-      monthShort: d.toLocaleDateString("en-US", { month: "short" }),
-      fullLabel: d.toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      }),
+  for (let i = 0; i < firstDayOfWeek; i++) {
+    cells.push(null);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(year, month, day);
+    cells.push({
+      day,
+      key: toDateKey(d),
     });
   }
 
-  return days;
+  return cells;
 }
 
-const NEXT_7_DAYS = getNextSevenDays();
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const TIME_SLOTS = Array.from(
   { length: CLOSING_HOUR - OPENING_HOUR },
@@ -67,7 +71,17 @@ const TIME_SLOTS = Array.from(
 );
 
 function BookingForm() {
-  const [selectedDateId, setSelectedDateId] = useState(NEXT_7_DAYS[0].id);
+  const today = new Date();
+  const todayKey = toDateKey(today);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+  const tomorrowKey = toDateKey(tomorrow);
+
+  const [selectedDateKey, setSelectedDateKey] = useState(todayKey);
+  const [viewMonth, setViewMonth] = useState({
+    year: today.getFullYear(),
+    month: today.getMonth(),
+  });
   const [startHour, setStartHour] = useState(17); // Default 5:00 PM
   const [duration, setDuration] = useState(1);
   const [playerName, setPlayerName] = useState("");
@@ -75,12 +89,49 @@ function BookingForm() {
   const [error, setError] = useState("");
   const [isConfirmed, setIsConfirmed] = useState(false);
 
-  const selectedDate =
-    NEXT_7_DAYS.find((day) => day.id === selectedDateId) || NEXT_7_DAYS[0];
+  const selectedDateLabel = formatDateLabel(selectedDateKey);
+  const calendarCells = getCalendarDays(viewMonth.year, viewMonth.month);
+  const monthLabel = new Date(viewMonth.year, viewMonth.month, 1).toLocaleDateString(
+    "en-US",
+    { month: "long", year: "numeric" }
+  );
+  const isCurrentMonth =
+    viewMonth.year === today.getFullYear() &&
+    viewMonth.month === today.getMonth();
+
+  const handlePrevMonth = () => {
+    if (isCurrentMonth) return;
+    setViewMonth((prev) =>
+      prev.month === 0
+        ? { year: prev.year - 1, month: 11 }
+        : { year: prev.year, month: prev.month - 1 }
+    );
+  };
+
+  const handleNextMonth = () => {
+    setViewMonth((prev) =>
+      prev.month === 11
+        ? { year: prev.year + 1, month: 0 }
+        : { year: prev.year, month: prev.month + 1 }
+    );
+  };
+
+  const handleDateSelect = (dateKey) => {
+    setSelectedDateKey(dateKey);
+    const [y, m] = dateKey.split("-").map(Number);
+    setViewMonth({ year: y, month: m - 1 });
+    setError("");
+    setIsConfirmed(false);
+  };
 
   const maxAllowedDuration = Math.min(MAX_DURATION, CLOSING_HOUR - startHour);
   const endHour = startHour + duration;
   const totalPrice = duration * PRICE_PER_HOUR;
+
+  const totalDayHours = CLOSING_HOUR - OPENING_HOUR;
+  const timelineLeftPercent =
+    ((startHour - OPENING_HOUR) / totalDayHours) * 100;
+  const timelineWidthPercent = (duration / totalDayHours) * 100;
 
   const handleTimeSelect = (hour) => {
     setStartHour(hour);
@@ -113,7 +164,7 @@ function BookingForm() {
     const trimmedName = playerName.trim();
     const phoneDigits = phone.replace(/\D/g, "");
 
-    if (!selectedDate) {
+    if (!selectedDateKey) {
       setError("Please select a booking date.");
       return;
     }
@@ -149,10 +200,12 @@ function BookingForm() {
       <div className="booking-wrapper">
         {/* SECTION HEADER */}
         <div className="booking-header">
-          <p className="booking-eyebrow">04 / RESERVE YOUR PITCH</p>
-          <h2>
-            BOOK YOUR <span>MATCH.</span>
-          </h2>
+          <div>
+            <p className="booking-eyebrow">04 / RESERVE YOUR PITCH</p>
+            <h2>
+              BOOK YOUR <span>MATCH.</span>
+            </h2>
+          </div>
           <p className="booking-lead">
             Pick your day, kick-off time, and match duration. Instant price
             calculation for Ritik Grass Ground.
@@ -170,154 +223,230 @@ function BookingForm() {
             {/* 1. GROUND INFORMATION */}
             <div className="form-block">
               <div className="block-label">01 / GROUND INFORMATION</div>
-              <div className="ground-card">
-                <div className="ground-image-wrap">
-                  <img
-                    src={GROUND.image}
-                    alt={GROUND.name}
-                    loading="lazy"
-                  />
-                </div>
-                <div className="ground-meta">
-                  <span className="ground-badge">{GROUND.format}</span>
-                  <h3>{GROUND.name}</h3>
-                  <p>
-                    Surface: <strong>{GROUND.surface}</strong>
-                  </p>
-                  <p className="ground-rate-tag">
-                    NPR {PRICE_PER_HOUR.toLocaleString("en-IN")} / hour
-                  </p>
+              <div className="ground-visual-card">
+                <img
+                  src={GROUND.image}
+                  alt={GROUND.name}
+                  loading="lazy"
+                />
+                <div className="ground-visual-overlay" />
+                <div className="ground-visual-content">
+                  <div className="ground-visual-badges">
+                    <span className="ground-badge">{GROUND.format}</span>
+                    <span className="ground-badge dark">{GROUND.surface}</span>
+                  </div>
+                  <div className="ground-visual-bottom">
+                    <div>
+                      <h3>{GROUND.name}</h3>
+                      <p>Floodlit 5-a-side pitch · Kathmandu</p>
+                    </div>
+                    <div className="ground-price-pill">
+                      NPR {PRICE_PER_HOUR.toLocaleString("en-IN")}
+                      <span>/hr</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* 2. DATE SELECTION (NEXT 7 DAYS) */}
-            <div className="form-block">
-              <div className="block-label">02 / SELECT DATE (NEXT 7 DAYS)</div>
-              <div className="date-grid" role="group" aria-label="Select date">
-                {NEXT_7_DAYS.map((day) => (
-                  <button
-                    type="button"
-                    key={day.id}
-                    className={`date-btn ${
-                      selectedDateId === day.id ? "active" : ""
-                    }`}
-                    onClick={() => {
-                      setSelectedDateId(day.id);
-                      setError("");
-                      setIsConfirmed(false);
-                    }}
-                  >
-                    <span className="date-day">{day.dayShort}</span>
-                    <span className="date-num">{day.dateNum}</span>
-                    <span className="date-month">{day.monthShort}</span>
-                  </button>
-                ))}
+            {/* 2 & 3 BALANCED ROW: CALENDAR + DURATION & PLAYER DETAILS */}
+            <div className="booking-subgrid">
+              {/* 2. DATE SELECTION (CALENDAR) */}
+              <div className="form-block">
+                <div className="block-label-row">
+                  <div className="block-label">02 / SELECT DATE</div>
+                  <div className="quick-date-pills">
+                    <button
+                      type="button"
+                      className={`quick-pill ${
+                        selectedDateKey === todayKey ? "active" : ""
+                      }`}
+                      onClick={() => handleDateSelect(todayKey)}
+                    >
+                      Today
+                    </button>
+                    <button
+                      type="button"
+                      className={`quick-pill ${
+                        selectedDateKey === tomorrowKey ? "active" : ""
+                      }`}
+                      onClick={() => handleDateSelect(tomorrowKey)}
+                    >
+                      Tomorrow
+                    </button>
+                  </div>
+                </div>
+
+                <div className="calendar-box" role="group" aria-label="Calendar date picker">
+                  <div className="calendar-header">
+                    <button
+                      type="button"
+                      className="cal-nav-btn"
+                      onClick={handlePrevMonth}
+                      disabled={isCurrentMonth}
+                      aria-label="Previous month"
+                    >
+                      ‹
+                    </button>
+                    <span className="cal-month-title">{monthLabel}</span>
+                    <button
+                      type="button"
+                      className="cal-nav-btn"
+                      onClick={handleNextMonth}
+                      aria-label="Next month"
+                    >
+                      ›
+                    </button>
+                  </div>
+
+                  <div className="calendar-weekdays">
+                    {WEEKDAYS.map((day) => (
+                      <span key={day}>{day}</span>
+                    ))}
+                  </div>
+
+                  <div className="calendar-days">
+                    {calendarCells.map((cell, idx) =>
+                      cell ? (
+                        <button
+                          type="button"
+                          key={cell.key}
+                          disabled={cell.key < todayKey}
+                          className={`cal-day-btn ${
+                            selectedDateKey === cell.key ? "active" : ""
+                          } ${cell.key === todayKey ? "today" : ""}`}
+                          onClick={() => handleDateSelect(cell.key)}
+                        >
+                          {cell.day}
+                        </button>
+                      ) : (
+                        <span key={`empty-${idx}`} className="cal-empty" />
+                      )
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT SUB-COLUMN: DURATION + PLAYER DETAILS */}
+              <div className="booking-subcol">
+                <div className="form-block">
+                  <div className="block-label">03 / MATCH DURATION (1–3 HRS)</div>
+                  <div className="duration-control">
+                    <button
+                      type="button"
+                      className="stepper-btn"
+                      onClick={handleDecreaseDuration}
+                      disabled={duration <= 1}
+                      aria-label="Decrease duration"
+                    >
+                      −
+                    </button>
+
+                    <div className="duration-display">
+                      <strong>
+                        {duration} {duration === 1 ? "Hour" : "Hours"}
+                      </strong>
+                      <span>
+                        {formatHour(startHour)} – {formatHour(endHour)}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="stepper-btn"
+                      onClick={handleIncreaseDuration}
+                      disabled={duration >= maxAllowedDuration}
+                      aria-label="Increase duration"
+                    >
+                      +
+                    </button>
+                  </div>
+                  {maxAllowedDuration < MAX_DURATION && (
+                    <p className="duration-hint">
+                      Max {maxAllowedDuration}{" "}
+                      {maxAllowedDuration === 1 ? "hour" : "hours"} available from{" "}
+                      {formatHour(startHour)} (closes 10:00 PM).
+                    </p>
+                  )}
+                </div>
+
+                <div className="form-block">
+                  <div className="block-label">04 / PLAYER DETAILS</div>
+                  <div className="player-inputs stacked">
+                    <div className="input-field">
+                      <label htmlFor="booking-player-name">Your Name / Team</label>
+                      <input
+                        id="booking-player-name"
+                        type="text"
+                        placeholder="e.g. Ritik United"
+                        value={playerName}
+                        onChange={(e) => {
+                          setPlayerName(e.target.value);
+                          if (error) setError("");
+                          if (isConfirmed) setIsConfirmed(false);
+                        }}
+                        required
+                      />
+                    </div>
+
+                    <div className="input-field">
+                      <label htmlFor="booking-player-phone">Phone Number</label>
+                      <input
+                        id="booking-player-phone"
+                        type="tel"
+                        placeholder="98XXXXXXXX"
+                        value={phone}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          if (error) setError("");
+                          if (isConfirmed) setIsConfirmed(false);
+                        }}
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* 3. TIME SELECTION */}
+            {/* 5. TIME SELECTION */}
             <div className="form-block">
-              <div className="block-label">
-                03 / STARTING TIME (7:00 AM – 10:00 PM)
+              <div className="block-label-row">
+                <div className="block-label">
+                  05 / STARTING TIME (7:00 AM – 10:00 PM)
+                </div>
+                <span className="slot-legend">
+                  <i className="legend-dot start" /> Start
+                  <i className="legend-dot span" /> Playing
+                </span>
               </div>
               <div
                 className="time-grid"
                 role="group"
                 aria-label="Select starting time"
               >
-                {TIME_SLOTS.map((slot) => (
-                  <button
-                    type="button"
-                    key={slot.hour}
-                    className={`time-btn ${
-                      startHour === slot.hour ? "active" : ""
-                    }`}
-                    onClick={() => handleTimeSelect(slot.hour)}
-                  >
-                    {slot.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+                {TIME_SLOTS.map((slot) => {
+                  const isStart = startHour === slot.hour;
+                  const isInRange =
+                    slot.hour > startHour && slot.hour < endHour;
+                  const isNight = slot.hour >= 17;
 
-            {/* 4. DURATION SELECTION */}
-            <div className="form-block">
-              <div className="block-label">04 / MATCH DURATION (1–3 HOURS)</div>
-              <div className="duration-control">
-                <button
-                  type="button"
-                  className="stepper-btn"
-                  onClick={handleDecreaseDuration}
-                  disabled={duration <= 1}
-                  aria-label="Decrease duration"
-                >
-                  −
-                </button>
-
-                <div className="duration-display">
-                  <strong>
-                    {duration} {duration === 1 ? "Hour" : "Hours"}
-                  </strong>
-                  <span>
-                    {formatHour(startHour)} – {formatHour(endHour)}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  className="stepper-btn"
-                  onClick={handleIncreaseDuration}
-                  disabled={duration >= maxAllowedDuration}
-                  aria-label="Increase duration"
-                >
-                  +
-                </button>
-              </div>
-              {maxAllowedDuration < MAX_DURATION && (
-                <p className="duration-hint">
-                  Max {maxAllowedDuration}{" "}
-                  {maxAllowedDuration === 1 ? "hour" : "hours"} available from{" "}
-                  {formatHour(startHour)} (club closes at 10:00 PM).
-                </p>
-              )}
-            </div>
-
-            {/* 5. PLAYER DETAILS */}
-            <div className="form-block">
-              <div className="block-label">05 / PLAYER DETAILS</div>
-              <div className="player-inputs">
-                <div className="input-field">
-                  <label htmlFor="booking-player-name">Your Name / Team</label>
-                  <input
-                    id="booking-player-name"
-                    type="text"
-                    placeholder="e.g. Ritik United"
-                    value={playerName}
-                    onChange={(e) => {
-                      setPlayerName(e.target.value);
-                      if (error) setError("");
-                      if (isConfirmed) setIsConfirmed(false);
-                    }}
-                    required
-                  />
-                </div>
-
-                <div className="input-field">
-                  <label htmlFor="booking-player-phone">Phone Number</label>
-                  <input
-                    id="booking-player-phone"
-                    type="tel"
-                    placeholder="98XXXXXXXX"
-                    value={phone}
-                    onChange={(e) => {
-                      setPhone(e.target.value);
-                      if (error) setError("");
-                      if (isConfirmed) setIsConfirmed(false);
-                    }}
-                    required
-                  />
-                </div>
+                  return (
+                    <button
+                      type="button"
+                      key={slot.hour}
+                      className={`time-btn ${isStart ? "active" : ""} ${
+                        isInRange ? "in-range" : ""
+                      }`}
+                      onClick={() => handleTimeSelect(slot.hour)}
+                    >
+                      <span className="time-label">{slot.label}</span>
+                      <span className="time-period">
+                        {isNight ? "Floodlit" : "Daylight"}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -330,9 +459,37 @@ function BookingForm() {
 
           {/* RIGHT COLUMN - YOUR MATCH SUMMARY */}
           <aside className="match-summary-panel" aria-label="Your Match Summary">
-            <div className="summary-top">
-              <span className="summary-eyebrow">LIVE SUMMARY</span>
-              <h3>YOUR MATCH SUMMARY</h3>
+            <div className="summary-visual-banner">
+              <img src={GROUND.image} alt={GROUND.name} loading="lazy" />
+              <div className="summary-visual-scrim" />
+              <div className="summary-top">
+                <span className="summary-eyebrow">LIVE SUMMARY</span>
+                <h3>YOUR MATCH SUMMARY</h3>
+              </div>
+            </div>
+
+            <div className="summary-timeline">
+              <div className="timeline-header">
+                <span>MATCH WINDOW</span>
+                <strong>
+                  {formatHour(startHour)} – {formatHour(endHour)}
+                </strong>
+              </div>
+              <div className="timeline-track">
+                <div
+                  className="timeline-fill"
+                  style={{
+                    left: `${timelineLeftPercent}%`,
+                    width: `${timelineWidthPercent}%`,
+                  }}
+                />
+              </div>
+              <div className="timeline-scale">
+                <span>7 AM</span>
+                <span>12 PM</span>
+                <span>5 PM</span>
+                <span>10 PM</span>
+              </div>
             </div>
 
             <div className="summary-rows">
@@ -348,7 +505,7 @@ function BookingForm() {
               </div>
               <div className="summary-row">
                 <span>Booking Date</span>
-                <strong>{selectedDate.fullLabel}</strong>
+                <strong>{selectedDateLabel}</strong>
               </div>
               <div className="summary-row">
                 <span>Starting Time</span>
@@ -389,7 +546,7 @@ function BookingForm() {
                 <p>
                   Thanks, <strong>{playerName.trim()}</strong>! Your{" "}
                   <strong>{duration}-hour</strong> request for{" "}
-                  <strong>{selectedDate.fullLabel}</strong> at{" "}
+                  <strong>{selectedDateLabel}</strong> at{" "}
                   <strong>{formatHour(startHour)}</strong> is ready.
                 </p>
                 <button
