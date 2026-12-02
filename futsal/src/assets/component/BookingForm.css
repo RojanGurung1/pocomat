@@ -4,13 +4,13 @@
 
 .booking-section {
   width: 100%;
-  background: #092c25;
+  background: var(--bg-dark);
   color: #ffffff;
-  padding: 56px 7%;
+  padding: 64px var(--container-pad);
 }
 
 .booking-wrapper {
-  max-width: 1120px;
+  max-width: 1440px;
   margin: 0 auto;
 }
 
@@ -20,11 +20,11 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 32px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 
 .booking-eyebrow {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2px;
   color: #d5ff60;
@@ -33,7 +33,7 @@
 
 .booking-header h2 {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(44px, 5.5vw, 72px);
   font-weight: 900;
   line-height: 0.96;
   letter-spacing: -1px;
@@ -46,51 +46,83 @@
 }
 
 .booking-lead {
-  max-width: 380px;
-  font-size: 14px;
-  line-height: 1.55;
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.6;
   font-weight: 500;
   color: #c4d0c7;
   margin: 0 0 4px;
 }
 
-/* TWO MAIN COLUMNS */
+/* TWO MAIN COLUMNS - EQUAL 50/50 SPLIT */
 .booking-columns {
   display: grid;
-  grid-template-columns: 1.45fr 0.85fr;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
-/* BALANCED SUB-GRID INSIDE LEFT CARD */
-.booking-subgrid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
-  align-items: start;
-}
-
-.booking-subcol {
+.booking-left-col,
+.booking-right-col {
   display: flex;
   flex-direction: column;
-  gap: 18px;
 }
 
-.player-inputs.stacked {
-  grid-template-columns: 1fr;
+.booking-form-card,
+.match-summary-panel {
+  flex: 1;
+}
+
+.ground-info-panel {
+  flex: 1;
+  background: #0d3026;
+  border: 1.5px solid rgba(213, 255, 96, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.ground-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  padding: 16px;
 }
 
-/* LEFT SIDE: BOOKING FORM (#F5F5EE) */
+.ground-spec {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ground-spec span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #d5ff60;
+}
+
+.ground-spec strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* LEFT SIDE / FORM CARD (#F5F5EE) */
 .booking-form-card {
   background: #f5f5ee;
   color: #0d3026;
   border-radius: 14px;
-  padding: 24px;
+  padding: 20px 22px;
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 15px;
 }
 
 .form-block {
@@ -100,25 +132,26 @@
 }
 
 .block-label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 1.5px;
   color: #0d3026;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 /* 1. VISUAL GROUND CARD */
 .ground-visual-card {
   position: relative;
   width: 100%;
-  height: 170px;
-  border-radius: 14px;
+  flex: 1;
+  min-height: 360px;
   overflow: hidden;
   background: #0d3026;
-  box-shadow: 0 10px 26px rgba(13, 48, 38, 0.18);
 }
 
 .ground-visual-card img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -144,7 +177,7 @@
   position: relative;
   z-index: 2;
   height: 100%;
-  padding: 14px 16px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -152,17 +185,17 @@
 
 .ground-visual-badges {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .ground-badge {
   background: #d5ff60;
   color: #0d3026;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 1px;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 999px;
   text-transform: uppercase;
 }
@@ -177,12 +210,12 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 12px;
+  gap: 14px;
 }
 
 .ground-visual-bottom h3 {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 28px;
+  font-size: 38px;
   font-weight: 900;
   color: #ffffff;
   margin: 0;
@@ -190,25 +223,25 @@
 }
 
 .ground-visual-bottom p {
-  font-size: 12px;
+  font-size: 15px;
   color: #d6e2dc;
-  margin: 4px 0 0;
+  margin: 6px 0 0;
 }
 
 .ground-price-pill {
   background: #d5ff60;
   color: #0d3026;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 900;
-  padding: 5px 12px;
+  padding: 7px 14px;
   border-radius: 8px;
   white-space: nowrap;
 }
 
 .ground-price-pill span {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 800;
   margin-left: 2px;
 }
@@ -264,7 +297,7 @@
 
 .cal-month-title {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 900;
   letter-spacing: 0.4px;
   color: #0d3026;
@@ -324,7 +357,7 @@
   border: 1.5px solid transparent;
   background: transparent;
   color: #0d3026;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
@@ -398,12 +431,12 @@
 }
 
 .time-label {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .time-period {
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   opacity: 0.65;
   text-transform: uppercase;
@@ -509,7 +542,7 @@
 }
 
 .input-field label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: #0d3026;
 }
@@ -521,7 +554,7 @@
   border: 1.5px solid rgba(13, 48, 38, 0.18);
   border-radius: 10px;
   color: #0d3026;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   outline: none;
   transition: border-color 0.2s ease;
@@ -543,6 +576,30 @@
   margin: 0;
 }
 
+.form-confirm-btn {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #0d3026;
+  color: #d5ff60;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.form-confirm-btn:hover {
+  transform: translateY(-2px);
+  background: #17493a;
+  color: #ffffff;
+}
+
+.form-confirm-btn span {
+  margin-left: 10px;
+}
+
 /* RIGHT SIDE: YOUR MATCH SUMMARY (#0D3026) */
 .match-summary-panel {
   background: #0d3026;
@@ -551,8 +608,6 @@
   border-radius: 14px;
   padding: 24px 22px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-  position: sticky;
-  top: 105px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -740,10 +795,17 @@
   margin-left: 10px;
 }
 
-.confirm-booking-btn.secondary {
-  background: #ffffff;
-  color: #0d3026;
+.summary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   margin-top: 12px;
+}
+
+.summary-actions .confirm-booking-btn {
+  margin-top: 0;
+  padding: 12px 10px;
+  font-size: 12px;
 }
 
 .confirm-booking-btn.secondary:hover {
@@ -797,15 +859,17 @@
     grid-template-columns: 1fr;
   }
 
-  .match-summary-panel {
-    position: static;
+  .ground-visual-card {
+    flex: none;
+    height: 280px;
+    min-height: 280px;
   }
 }
 
 /* MOBILE RESPONSIVE */
 @media (max-width: 768px) {
   .booking-section {
-    padding: 60px 6%;
+    padding: 48px 5%;
   }
 
   .booking-header {
@@ -814,13 +878,17 @@
     gap: 14px;
   }
 
+  .ground-specs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .booking-subgrid {
     grid-template-columns: 1fr;
   }
 
   .booking-form-card,
   .match-summary-panel {
-    padding: 24px 20px;
+    padding: 20px 16px;
   }
 
   .time-grid {
@@ -835,6 +903,10 @@
 
   .ground-visual-bottom h3 {
     font-size: 23px;
+  }
+
+  .calendar-box {
+    padding: 10px;
   }
 
   .cal-day-btn,
@@ -854,5 +926,25 @@
   .summary-total-box {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .summary-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .calendar-weekdays span {
+    font-size: 9px;
+  }
+
+  .cal-day-btn,
+  .cal-empty {
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .summary-row {
+    font-size: 12px;
   }
 }

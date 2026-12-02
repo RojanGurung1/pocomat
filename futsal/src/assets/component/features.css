@@ -3,7 +3,7 @@
   overflow: hidden;
   width: 100%;
   min-height: 450px;
-  padding: 110px 8%;
+  padding: 95px var(--container-pad);
   display: flex;
   align-items: center;
 
@@ -24,7 +24,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1440px;
   margin: auto;
 
   display: flex;
@@ -34,30 +34,31 @@
 }
 
 .features-eyebrow {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 3px;
   color: #333;
-  margin-bottom: 25px;
+  margin-bottom: 22px;
 }
 
 .features-header h2 {
-  max-width: 850px;
-  font-size: clamp(38px, 5vw, 64px);
+  max-width: 900px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(44px, 5.5vw, 72px);
   font-weight: 900;
   line-height: 0.98;
-  letter-spacing: -2px;
+  letter-spacing: -1px;
   color: #000;
   margin: 0;
 }
 
 .features-intro {
-  max-width: 330px;
-  padding: 22px;
+  max-width: 380px;
+  padding: 24px;
   background: rgba(255, 255, 255, 0.9);
   border-left: 4px solid #23964b;
-  font-size: 16px;
-  line-height: 1.9;
+  font-size: 18px;
+  line-height: 1.85;
   color: #444;
   margin: 0 0 5px;
 }

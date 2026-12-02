@@ -70,62 +70,45 @@ function App() {
      
       {/* HERO SECTION */}
       <section className="hero" id="courts">
-
         <div className="hero-content">
-
-          <p className="eyebrow">
-            KATHMANDU SPIRIT. FIVE-A-SIDE SOUL.
-          </p>
+          <div className="hero-pill">
+            <span className="pill-dot" />
+            KATHMANDU SPIRIT · FIVE-A-SIDE SOUL
+          </div>
 
           <h2>
             YOUR SQUAD.
             <br />
-            <span>YOUR GROUND</span>
+            <span>YOUR GROUND.</span>
           </h2>
 
           <p className="description">
-            Big energy. Better football. Get your team together
-            <br />
-            on grass turf or rubber courts, the Nepal way.
+            Big energy. Better football. Get your team together on our
+            floodlit artificial grass pitch, built for fast five-a-side matches.
           </p>
 
-          <div className="hero-buttons">
-            <a href="#booking" className="find-btn">
-              Find your court <span>↗</span>
-            </a>
-
-            <a href="#experience" className="explore-btn">
-              Explore the grounds ↓
-            </a>
+          <div className="hero-stats">
+            <div className="stat-item">
+              <strong>7 AM – 10 PM</strong>
+              <span>Daily Hours</span>
+            </div>
+            <div className="stat-divider" />
+            <div className="stat-item">
+              <strong>NPR 1,600</strong>
+              <span>Per Hour</span>
+            </div>
+            <div className="stat-divider" />
+            <div className="stat-item">
+              <strong>5v5 TURF</strong>
+              <span>Floodlit Pitch</span>
+            </div>
           </div>
-
         </div>
 
         {/* HERO BOTTOM LINE */}
         <div className="section-bottom-bar hero-info">
           <span>03 / COURT SURFACES</span>
           <span>5-A-SIDE / ALL HEART</span>
-        </div>
-
-        {/* IMAGE COLLAGE */}
-        <div className="hero-gallery">
-
-          <div className="hero-image image-one">
-            <img src="/bash.jpg" alt="Outdoor futsal ground" />
-          </div>
-
-          <div className="hero-image image-two">
-            <img src="/beh.jpg" alt="Futsal court" />
-          </div>
-
-          <div className="hero-image image-three">
-            <img src="/bleh.jpg" alt="Night futsal ground" />
-          </div>
-
-          <p className="gallery-caption">
-            BUILT FOR THE BEAUTIFUL GAME.
-          </p>
-
         </div>
       </section>
       

@@ -1,8 +1,8 @@
 
 .booking-process {
   width: 100%;
-  padding: 55px 7%;
-  background: #092c25;
+  padding: 55px var(--container-pad);
+  background: var(--bg-dark);
   color: #ffffff;
 }
 
@@ -10,7 +10,7 @@
 .booking-top {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   color: #d5ff60;
   letter-spacing: 1px;
@@ -27,14 +27,14 @@
 
 .booking-heading h2 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(44px, 5.5vw, 72px);
   font-weight: 900;
   line-height: 0.98;
   margin: 0;
 }
 
 .booking-heading p {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.6;
   color: #c4d0c7;
   margin-bottom: 5px;
@@ -99,14 +99,14 @@
 /* CARD TEXT */
 .booking-card h3 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 900;
   margin-bottom: 12px;
   color: #102f27;
 }
 
 .booking-card p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   color: #40532c;
 }

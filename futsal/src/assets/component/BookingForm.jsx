@@ -10,8 +10,15 @@ const GROUND = {
   name: "Ritik Grass Ground",
   surface: "Artificial Grass",
   format: "5-a-side",
-  image: "/ground.jpeg",
+  image: "/bleh.jpg",
 };
+
+const GROUND_SPECS = [
+  { label: "SURFACE", value: GROUND.surface },
+  { label: "FORMAT", value: GROUND.format },
+  { label: "OPENING HOURS", value: "7:00 AM – 10:00 PM" },
+  { label: "HOURLY RATE", value: `Rs. ${PRICE_PER_HOUR.toLocaleString("en-IN")}` },
+];
 
 function formatHour(hour24) {
   const period = hour24 >= 12 ? "PM" : "AM";
@@ -70,17 +77,17 @@ const TIME_SLOTS = Array.from(
   }
 );
 
-function BookingForm() {
-  const today = new Date();
-  const todayKey = toDateKey(today);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1);
-  const tomorrowKey = toDateKey(tomorrow);
+const TODAY = new Date();
+const TODAY_KEY = toDateKey(TODAY);
+const TOMORROW = new Date(TODAY);
+TOMORROW.setDate(TODAY.getDate() + 1);
+const TOMORROW_KEY = toDateKey(TOMORROW);
 
-  const [selectedDateKey, setSelectedDateKey] = useState(todayKey);
+function BookingForm() {
+  const [selectedDateKey, setSelectedDateKey] = useState(TODAY_KEY);
   const [viewMonth, setViewMonth] = useState({
-    year: today.getFullYear(),
-    month: today.getMonth(),
+    year: TODAY.getFullYear(),
+    month: TODAY.getMonth(),
   });
   const [startHour, setStartHour] = useState(17); // Default 5:00 PM
   const [duration, setDuration] = useState(1);
@@ -96,8 +103,13 @@ function BookingForm() {
     { month: "long", year: "numeric" }
   );
   const isCurrentMonth =
-    viewMonth.year === today.getFullYear() &&
-    viewMonth.month === today.getMonth();
+    viewMonth.year === TODAY.getFullYear() &&
+    viewMonth.month === TODAY.getMonth();
+
+  const clearFeedback = () => {
+    if (error) setError("");
+    if (isConfirmed) setIsConfirmed(false);
+  };
 
   const handlePrevMonth = () => {
     if (isCurrentMonth) return;
@@ -212,17 +224,11 @@ function BookingForm() {
           </p>
         </div>
 
-        {/* TWO-COLUMN LAYOUT */}
+        {/* TWO-COLUMN LAYOUT: GROUND INFO ON LEFT, BOOKING FORM ON RIGHT */}
         <div className="booking-columns">
-          {/* LEFT COLUMN - BOOKING FORM */}
-          <form
-            className="booking-form-card"
-            onSubmit={handleConfirmBooking}
-            noValidate
-          >
-            {/* 1. GROUND INFORMATION */}
-            <div className="form-block">
-              <div className="block-label">01 / GROUND INFORMATION</div>
+          {/* LEFT COLUMN - GROUND INFORMATION (+ SUMMARY AFTER CONFIRM) */}
+          <div className="booking-left-col">
+            <div className="ground-info-panel">
               <div className="ground-visual-card">
                 <img
                   src={GROUND.image}
@@ -247,173 +253,107 @@ function BookingForm() {
                   </div>
                 </div>
               </div>
+
+              <div className="ground-specs-grid">
+                {GROUND_SPECS.map((spec) => (
+                  <div className="ground-spec" key={spec.label}>
+                    <span>{spec.label}</span>
+                    <strong>{spec.value}</strong>
+                  </div>
+                ))}
+              </div>
             </div>
+          </div>
 
-            {/* 2 & 3 BALANCED ROW: CALENDAR + DURATION & PLAYER DETAILS */}
-            <div className="booking-subgrid">
-              {/* 2. DATE SELECTION (CALENDAR) */}
-              <div className="form-block">
-                <div className="block-label-row">
-                  <div className="block-label">02 / SELECT DATE</div>
-                  <div className="quick-date-pills">
-                    <button
-                      type="button"
-                      className={`quick-pill ${
-                        selectedDateKey === todayKey ? "active" : ""
-                      }`}
-                      onClick={() => handleDateSelect(todayKey)}
-                    >
-                      Today
-                    </button>
-                    <button
-                      type="button"
-                      className={`quick-pill ${
-                        selectedDateKey === tomorrowKey ? "active" : ""
-                      }`}
-                      onClick={() => handleDateSelect(tomorrowKey)}
-                    >
-                      Tomorrow
-                    </button>
-                  </div>
-                </div>
-
-                <div className="calendar-box" role="group" aria-label="Calendar date picker">
-                  <div className="calendar-header">
-                    <button
-                      type="button"
-                      className="cal-nav-btn"
-                      onClick={handlePrevMonth}
-                      disabled={isCurrentMonth}
-                      aria-label="Previous month"
-                    >
-                      ‹
-                    </button>
-                    <span className="cal-month-title">{monthLabel}</span>
-                    <button
-                      type="button"
-                      className="cal-nav-btn"
-                      onClick={handleNextMonth}
-                      aria-label="Next month"
-                    >
-                      ›
-                    </button>
-                  </div>
-
-                  <div className="calendar-weekdays">
-                    {WEEKDAYS.map((day) => (
-                      <span key={day}>{day}</span>
-                    ))}
-                  </div>
-
-                  <div className="calendar-days">
-                    {calendarCells.map((cell, idx) =>
-                      cell ? (
-                        <button
-                          type="button"
-                          key={cell.key}
-                          disabled={cell.key < todayKey}
-                          className={`cal-day-btn ${
-                            selectedDateKey === cell.key ? "active" : ""
-                          } ${cell.key === todayKey ? "today" : ""}`}
-                          onClick={() => handleDateSelect(cell.key)}
-                        >
-                          {cell.day}
-                        </button>
-                      ) : (
-                        <span key={`empty-${idx}`} className="cal-empty" />
-                      )
-                    )}
-                  </div>
+          {/* RIGHT COLUMN - BOOKING FORM OR MATCH SUMMARY */}
+          <div className="booking-right-col">
+            {!isConfirmed ? (
+              <form
+                className="booking-form-card"
+                onSubmit={handleConfirmBooking}
+                noValidate
+              >
+            {/* 1. DATE SELECTION (CALENDAR) */}
+            <div className="form-block">
+              <div className="block-label-row">
+                <div className="block-label">01 / SELECT DATE</div>
+                <div className="quick-date-pills">
+                  <button
+                    type="button"
+                    className={`quick-pill ${
+                      selectedDateKey === TODAY_KEY ? "active" : ""
+                    }`}
+                    onClick={() => handleDateSelect(TODAY_KEY)}
+                  >
+                    Today
+                  </button>
+                  <button
+                    type="button"
+                    className={`quick-pill ${
+                      selectedDateKey === TOMORROW_KEY ? "active" : ""
+                    }`}
+                    onClick={() => handleDateSelect(TOMORROW_KEY)}
+                  >
+                    Tomorrow
+                  </button>
                 </div>
               </div>
 
-              {/* RIGHT SUB-COLUMN: DURATION + PLAYER DETAILS */}
-              <div className="booking-subcol">
-                <div className="form-block">
-                  <div className="block-label">03 / MATCH DURATION (1–3 HRS)</div>
-                  <div className="duration-control">
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={handleDecreaseDuration}
-                      disabled={duration <= 1}
-                      aria-label="Decrease duration"
-                    >
-                      −
-                    </button>
+              <div className="calendar-box" role="group" aria-label="Calendar date picker">
+                <div className="calendar-header">
+                  <button
+                    type="button"
+                    className="cal-nav-btn"
+                    onClick={handlePrevMonth}
+                    disabled={isCurrentMonth}
+                    aria-label="Previous month"
+                  >
+                    ‹
+                  </button>
+                  <span className="cal-month-title">{monthLabel}</span>
+                  <button
+                    type="button"
+                    className="cal-nav-btn"
+                    onClick={handleNextMonth}
+                    aria-label="Next month"
+                  >
+                    ›
+                  </button>
+                </div>
 
-                    <div className="duration-display">
-                      <strong>
-                        {duration} {duration === 1 ? "Hour" : "Hours"}
-                      </strong>
-                      <span>
-                        {formatHour(startHour)} – {formatHour(endHour)}
-                      </span>
-                    </div>
+                <div className="calendar-weekdays">
+                  {WEEKDAYS.map((day) => (
+                    <span key={day}>{day}</span>
+                  ))}
+                </div>
 
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={handleIncreaseDuration}
-                      disabled={duration >= maxAllowedDuration}
-                      aria-label="Increase duration"
-                    >
-                      +
-                    </button>
-                  </div>
-                  {maxAllowedDuration < MAX_DURATION && (
-                    <p className="duration-hint">
-                      Max {maxAllowedDuration}{" "}
-                      {maxAllowedDuration === 1 ? "hour" : "hours"} available from{" "}
-                      {formatHour(startHour)} (closes 10:00 PM).
-                    </p>
+                <div className="calendar-days">
+                  {calendarCells.map((cell, idx) =>
+                    cell ? (
+                      <button
+                        type="button"
+                        key={cell.key}
+                        disabled={cell.key < TODAY_KEY}
+                        className={`cal-day-btn ${
+                          selectedDateKey === cell.key ? "active" : ""
+                        } ${cell.key === TODAY_KEY ? "today" : ""}`}
+                        onClick={() => handleDateSelect(cell.key)}
+                      >
+                        {cell.day}
+                      </button>
+                    ) : (
+                      <span key={`empty-${idx}`} className="cal-empty" />
+                    )
                   )}
                 </div>
-
-                <div className="form-block">
-                  <div className="block-label">04 / PLAYER DETAILS</div>
-                  <div className="player-inputs stacked">
-                    <div className="input-field">
-                      <label htmlFor="booking-player-name">Your Name / Team</label>
-                      <input
-                        id="booking-player-name"
-                        type="text"
-                        placeholder="e.g. Ritik United"
-                        value={playerName}
-                        onChange={(e) => {
-                          setPlayerName(e.target.value);
-                          if (error) setError("");
-                          if (isConfirmed) setIsConfirmed(false);
-                        }}
-                        required
-                      />
-                    </div>
-
-                    <div className="input-field">
-                      <label htmlFor="booking-player-phone">Phone Number</label>
-                      <input
-                        id="booking-player-phone"
-                        type="tel"
-                        placeholder="98XXXXXXXX"
-                        value={phone}
-                        onChange={(e) => {
-                          setPhone(e.target.value);
-                          if (error) setError("");
-                          if (isConfirmed) setIsConfirmed(false);
-                        }}
-                        required
-                      />
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
 
-            {/* 5. TIME SELECTION */}
+            {/* 2. STARTING TIME */}
             <div className="form-block">
               <div className="block-label-row">
                 <div className="block-label">
-                  05 / STARTING TIME (7:00 AM – 10:00 PM)
+                  02 / STARTING TIME (7:00 AM – 10:00 PM)
                 </div>
                 <span className="slot-legend">
                   <i className="legend-dot start" /> Start
@@ -450,97 +390,162 @@ function BookingForm() {
               </div>
             </div>
 
+            {/* 3. MATCH DURATION */}
+            <div className="form-block">
+              <div className="block-label">03 / MATCH DURATION (1–3 HRS)</div>
+              <div className="duration-control">
+                <button
+                  type="button"
+                  className="stepper-btn"
+                  onClick={handleDecreaseDuration}
+                  disabled={duration <= 1}
+                  aria-label="Decrease duration"
+                >
+                  −
+                </button>
+
+                <div className="duration-display">
+                  <strong>
+                    {duration} {duration === 1 ? "Hour" : "Hours"}
+                  </strong>
+                  <span>
+                    {formatHour(startHour)} – {formatHour(endHour)}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className="stepper-btn"
+                  onClick={handleIncreaseDuration}
+                  disabled={duration >= maxAllowedDuration}
+                  aria-label="Increase duration"
+                >
+                  +
+                </button>
+              </div>
+              {maxAllowedDuration < MAX_DURATION && (
+                <p className="duration-hint">
+                  Max {maxAllowedDuration}{" "}
+                  {maxAllowedDuration === 1 ? "hour" : "hours"} available from{" "}
+                  {formatHour(startHour)} (closes 10:00 PM).
+                </p>
+              )}
+            </div>
+
+            {/* 4. PLAYER DETAILS */}
+            <div className="form-block">
+              <div className="block-label">04 / PLAYER DETAILS</div>
+              <div className="player-inputs">
+                <div className="input-field">
+                  <label htmlFor="booking-player-name">Your Name / Team</label>
+                  <input
+                    id="booking-player-name"
+                    type="text"
+                    placeholder="e.g. Ritik United"
+                    value={playerName}
+                    onChange={(e) => {
+                      setPlayerName(e.target.value);
+                      clearFeedback();
+                    }}
+                    required
+                  />
+                </div>
+
+                <div className="input-field">
+                  <label htmlFor="booking-player-phone">Phone Number</label>
+                  <input
+                    id="booking-player-phone"
+                    type="tel"
+                    placeholder="98XXXXXXXX"
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      clearFeedback();
+                    }}
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
             {error && (
               <p className="booking-error" role="alert">
                 {error}
               </p>
             )}
-          </form>
 
-          {/* RIGHT COLUMN - YOUR MATCH SUMMARY */}
-          <aside className="match-summary-panel" aria-label="Your Match Summary">
-            <div className="summary-visual-banner">
-              <img src={GROUND.image} alt={GROUND.name} loading="lazy" />
-              <div className="summary-visual-scrim" />
-              <div className="summary-top">
-                <span className="summary-eyebrow">LIVE SUMMARY</span>
-                <h3>YOUR MATCH SUMMARY</h3>
+              <button type="submit" className="form-confirm-btn">
+                CONFIRM BOOKING — Rs. {totalPrice.toLocaleString("en-IN")}{" "}
+                <span>↗</span>
+              </button>
+            </form>
+            ) : (
+              <aside className="match-summary-panel" aria-label="Your Match Summary">
+              <div className="summary-visual-banner">
+                <img src={GROUND.image} alt={GROUND.name} loading="lazy" />
+                <div className="summary-visual-scrim" />
+                <div className="summary-top">
+                  <span className="summary-eyebrow">BOOKING CONFIRMED</span>
+                  <h3>YOUR MATCH SUMMARY</h3>
+                </div>
               </div>
-            </div>
 
-            <div className="summary-timeline">
-              <div className="timeline-header">
-                <span>MATCH WINDOW</span>
-                <strong>
-                  {formatHour(startHour)} – {formatHour(endHour)}
-                </strong>
+              <div className="summary-timeline">
+                <div className="timeline-header">
+                  <span>MATCH WINDOW</span>
+                  <strong>
+                    {formatHour(startHour)} – {formatHour(endHour)}
+                  </strong>
+                </div>
+                <div className="timeline-track">
+                  <div
+                    className="timeline-fill"
+                    style={{
+                      left: `${timelineLeftPercent}%`,
+                      width: `${timelineWidthPercent}%`,
+                    }}
+                  />
+                </div>
+                <div className="timeline-scale">
+                  <span>7 AM</span>
+                  <span>12 PM</span>
+                  <span>5 PM</span>
+                  <span>10 PM</span>
+                </div>
               </div>
-              <div className="timeline-track">
-                <div
-                  className="timeline-fill"
-                  style={{
-                    left: `${timelineLeftPercent}%`,
-                    width: `${timelineWidthPercent}%`,
-                  }}
-                />
-              </div>
-              <div className="timeline-scale">
-                <span>7 AM</span>
-                <span>12 PM</span>
-                <span>5 PM</span>
-                <span>10 PM</span>
-              </div>
-            </div>
 
-            <div className="summary-rows">
-              <div className="summary-row">
-                <span>Ground</span>
-                <strong>{GROUND.name}</strong>
+              <div className="summary-rows">
+                {[
+                  ["Player / Team", playerName.trim()],
+                  ["Phone", phone.trim()],
+                  ["Ground", GROUND.name],
+                  ["Surface & Format", `${GROUND.surface} · ${GROUND.format}`],
+                  ["Booking Date", selectedDateLabel],
+                  ["Starting Time", formatHour(startHour)],
+                  ["Ending Time", formatHour(endHour)],
+                  ["Duration", `${duration} ${duration === 1 ? "Hour" : "Hours"}`],
+                  ["Hourly Price", `Rs. ${PRICE_PER_HOUR.toLocaleString("en-IN")}`],
+                ].map(([label, value]) => (
+                  <div className="summary-row" key={label}>
+                    <span>{label}</span>
+                    <strong>{value}</strong>
+                  </div>
+                ))}
               </div>
-              <div className="summary-row">
-                <span>Surface &amp; Format</span>
-                <strong>
-                  {GROUND.surface} · {GROUND.format}
-                </strong>
-              </div>
-              <div className="summary-row">
-                <span>Booking Date</span>
-                <strong>{selectedDateLabel}</strong>
-              </div>
-              <div className="summary-row">
-                <span>Starting Time</span>
-                <strong>{formatHour(startHour)}</strong>
-              </div>
-              <div className="summary-row">
-                <span>Ending Time</span>
-                <strong>{formatHour(endHour)}</strong>
-              </div>
-              <div className="summary-row">
-                <span>Duration</span>
-                <strong>
-                  {duration} {duration === 1 ? "Hour" : "Hours"}
-                </strong>
-              </div>
-              <div className="summary-row">
-                <span>Hourly Price</span>
-                <strong>Rs. {PRICE_PER_HOUR.toLocaleString("en-IN")}</strong>
-              </div>
-            </div>
 
-            <div className="summary-total-box">
-              <div>
-                <span>TOTAL PRICE</span>
-                <p>
-                  Rs. {PRICE_PER_HOUR.toLocaleString("en-IN")} × {duration}{" "}
-                  {duration === 1 ? "hour" : "hours"}
-                </p>
+              <div className="summary-total-box">
+                <div>
+                  <span>TOTAL PRICE</span>
+                  <p>
+                    Rs. {PRICE_PER_HOUR.toLocaleString("en-IN")} × {duration}{" "}
+                    {duration === 1 ? "hour" : "hours"}
+                  </p>
+                </div>
+                <div className="summary-total-amount">
+                  Rs. {totalPrice.toLocaleString("en-IN")}
+                </div>
               </div>
-              <div className="summary-total-amount">
-                Rs. {totalPrice.toLocaleString("en-IN")}
-              </div>
-            </div>
 
-            {isConfirmed ? (
               <div className="summary-confirmed-box" role="status">
                 <span className="confirmed-pill">PROTOTYPE REQUEST SAVED</span>
                 <p>
@@ -549,30 +554,32 @@ function BookingForm() {
                   <strong>{selectedDateLabel}</strong> at{" "}
                   <strong>{formatHour(startHour)}</strong> is ready.
                 </p>
-                <button
-                  type="button"
-                  className="confirm-booking-btn secondary"
-                  onClick={handleNewBooking}
-                >
-                  BOOK ANOTHER MATCH
-                </button>
+                <div className="summary-actions">
+                  <button
+                    type="button"
+                    className="confirm-booking-btn secondary"
+                    onClick={() => setIsConfirmed(false)}
+                  >
+                    ← EDIT BOOKING
+                  </button>
+                  <button
+                    type="button"
+                    className="confirm-booking-btn"
+                    onClick={handleNewBooking}
+                  >
+                    BOOK ANOTHER
+                  </button>
+                </div>
               </div>
-            ) : (
-              <button
-                type="button"
-                className="confirm-booking-btn"
-                onClick={handleConfirmBooking}
-              >
-                CONFIRM BOOKING <span>↗</span>
-              </button>
-            )}
 
-            <p className="prototype-notice">
-              <strong>Prototype Notice:</strong> This is a front-end booking
-              prototype. Actual booking confirmation and real-time court
-              availability checking require a backend server.
-            </p>
-          </aside>
+                <p className="prototype-notice">
+                  <strong>Prototype Notice:</strong> This is a front-end booking
+                  prototype. Actual booking confirmation and real-time court
+                  availability checking require a backend server.
+                </p>
+              </aside>
+            )}
+          </div>
         </div>
       </div>
     </section>
