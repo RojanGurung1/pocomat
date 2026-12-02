@@ -68,8 +68,10 @@ function App() {
       )}
 
      
-      {/* HERO SECTION */}
-      <section className="hero" id="courts">
+      {/* MAIN CONTENT */}
+      <main>
+        {/* HERO SECTION */}
+        <section className="hero" id="courts">
         <div className="hero-content">
           <div className="hero-pill">
             <span className="pill-dot" />
@@ -112,10 +114,11 @@ function App() {
         </div>
       </section>
       
-      <FutsalShowcase />
-      <HowToBook />
-      <Features />
-      <BookingForm />
+        <FutsalShowcase />
+        <HowToBook />
+        <Features />
+        <BookingForm />
+      </main>
       
 
       {/* FOOTER */}
